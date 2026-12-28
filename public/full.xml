@@ -196,6 +196,9 @@
 
       <!-- residential or commercial land sale -->
       <sharing_plot/>
+
+      <!-- Spain only: occupied by squatters (okupas) -->
+      <is_squatted/>
     </attributes>
   </listing>
   <!-- Next listings... -->
