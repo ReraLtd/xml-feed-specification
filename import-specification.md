@@ -672,7 +672,23 @@ When `<agent_flow_enabled>` is `0`, the first rule is skipped even if the listin
 #### price
 - Type: number
 - Required: `true`
-- Description: Asking price in `currency`.
+- Description: Asking price in `currency`. For rentals always the rent of **one month**; a rent quoted for another period is converted here (a yearly rent / 12, a weekly one × 52 / 12) and stated as quoted in `stated_price`.
+
+#### stated_price
+- Type: number
+- Required: `false` (`true` if `price_period` is supplied)
+- Description: Only for rentals quoted for another period than a month: the rent exactly as quoted, in `currency`, for one `price_period`. Example: £15,000 per year is `<price>1250</price>`, `<stated_price>15000</stated_price>`, `<price_period>year</price_period>`.
+
+#### price_period
+- Type: enum
+- Required: `false` (`true` if `stated_price` is supplied)
+- Values: week, year
+- Description: The period of `stated_price`. It says how the rent is quoted, not how it is paid: for a rent paid at once in advance see `prepayment_months`.
+
+#### prepayment_months
+- Type: number
+- Required: `false`
+- Description: Only for rentals: the number of months paid at once, in advance. `12` is a whole year paid at once, `3` a quarter. Leave it out when unknown.
 
 #### old_price
 - Type: number
@@ -703,6 +719,11 @@ When `<agent_flow_enabled>` is `0`, the first rule is skipped even if the listin
 - Type: number
 - Required: `true`
 - Description: Total area of the property (m²).
+
+#### full_area_sqft
+- Type: number
+- Required: `false`
+- Description: The total area in square feet, exactly as quoted, for markets that use them (United Kingdom). Always supply `full_area` in m² too (square feet × 0.09290304).
 
 #### living_area
 - Type: number
@@ -738,6 +759,11 @@ When `<agent_flow_enabled>` is `0`, the first rule is skipped even if the listin
 - Type: number
 - Required: `false` (`true` for land/plot listings)
 - Description: Land/plot area (m²) if applicable.
+
+#### plot_area_sqft
+- Type: number
+- Required: `false`
+- Description: The plot area in square feet, exactly as quoted. Always supply `plot_area` in m² too.
 
 #### building_density
 - Type: string

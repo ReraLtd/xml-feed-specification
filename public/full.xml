@@ -74,7 +74,9 @@
     <link_to_virtual_tour/>
     <link_to_video/>
     <full_area/>
+    <full_area_sqft/>
     <plot_area/>
+    <plot_area_sqft/>
     <floor/>
     <floor_total/>
     <created_at/>
@@ -105,6 +107,9 @@
 
     <!-- Only for deal_type = rent -->
     <deposit/>
+    <stated_price/>
+    <price_period/>
+    <prepayment_months/>
     <is_available/>
     <become_available_at/>
 
