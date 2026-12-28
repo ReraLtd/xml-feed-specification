@@ -196,6 +196,9 @@ This page contains comprehensive XML feed examples covering all major property t
 
       <!-- residential or commercial land sale -->
       <sharing_plot/>
+
+      <!-- Spain only: occupied by squatters (okupas) -->
+      <is_squatted/>
     </attributes>
   </listing>
   <!-- Next listings... -->

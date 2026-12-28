@@ -956,6 +956,12 @@ Rules differ by offer_type. Use the sections below. General rules:
 - Required: `false`
 - Description: Sale involves a share of a larger plot.
 
+#### is_squatted
+- Type: boolean
+- Required: `false`
+- Countries: Spain only. For a listing in any other country the value is ignored.
+- Description: The property is occupied by people without a right to it (okupas). Do not set it for a property that is rented out.
+
 ### Residential Attributes (offer_type = `residential`)
 
 #### residential_type
